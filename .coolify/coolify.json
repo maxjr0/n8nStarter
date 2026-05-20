@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "name": "n8nStarter",
+  "description": "Déploiement n8n via Coolify",
+  "build": {
+    "type": "docker-compose",
+    "file": "docker-compose.yml"
+  },
+  "deploy": {
+    "replicas": 1,
+    "restart_policy": "unless-stopped"
+  },
+  "healthcheck": {
+    "path": "/healthz",
+    "port": 5678,
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3
+  },
+  "env": {
+    "required": [
+      "N8N_HOST",
+      "N8N_BASIC_AUTH_USER",
+      "N8N_BASIC_AUTH_PASSWORD",
+      "N8N_ENCRYPTION_KEY",
+      "WEBHOOK_URL"
+    ],
+    "optional": [
+      "GENERIC_TIMEZONE",
+      "N8N_LOG_LEVEL",
+      "EXECUTIONS_DATA_MAX_AGE"
+    ]
+  },
+  "notes": [
+    "1. Connecter ce repo Git dans Coolify",
+    "2. Choisir 'Docker Compose' comme type de build",
+    "3. Remplir les variables ENV requises",
+    "4. Cliquer sur Déployer"
+  ]
+}

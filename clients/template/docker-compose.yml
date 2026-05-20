@@ -1,0 +1,38 @@
+# ============================================
+# Template Client n8n
+# À copier dans clients/[NOM_CLIENT]/
+# ============================================
+
+services:
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n_${CLIENT_NAME:-client}
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - N8N_HOST=${N8N_HOST}
+      - N8N_PORT=${N8N_PORT:-5678}
+      - N8N_PROTOCOL=${N8N_PROTOCOL:-https}
+      - WEBHOOK_URL=${WEBHOOK_URL}
+      - GENERIC_TIMEZONE=${GENERIC_TIMEZONE:-America/Toronto}
+      - N8N_BASIC_AUTH_ACTIVE=${N8N_BASIC_AUTH_ACTIVE:-true}
+      - N8N_BASIC_AUTH_USER=${N8N_BASIC_AUTH_USER:-admin}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - N8N_LOG_LEVEL=${N8N_LOG_LEVEL:-info}
+      - EXECUTIONS_DATA_PRUNE=${EXECUTIONS_DATA_PRUNE:-true}
+      - EXECUTIONS_DATA_MAX_AGE=${EXECUTIONS_DATA_MAX_AGE:-168}
+    volumes:
+      - n8n_data_${CLIENT_NAME:-client}:/home/node/.n8n
+    networks:
+      - n8n_network_${CLIENT_NAME:-client}
+
+volumes:
+  n8n_data_${CLIENT_NAME:-client}:
+    driver: local
+
+networks:
+  n8n_network_${CLIENT_NAME:-client}:
+    driver: bridge

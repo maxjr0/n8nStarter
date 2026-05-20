@@ -1,0 +1,19 @@
+# Environnement - Ne jamais committer les secrets
+.env
+clients/**/.env
+
+# Données n8n
+.n8n/
+
+# OS macOS
+.DS_Store
+Thumbs.db
+._*
+.Spotlight-V100
+.Trashes
+
+# Docker
+*.log
+
+# Node
+node_modules/
